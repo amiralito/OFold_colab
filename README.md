@@ -3,10 +3,9 @@
 Two Google Colab notebooks and a helper script for running [OFold](https://github.com/OTeam-AI4S/OFold)
 (Valhalla Technology, AlphaFold3-class biomolecular structure predictor with Geometric MoE) end-to-end
 on Colab, with optional pure-Triton acceleration from [OOps](https://github.com/OTeam-AI4S/OOps) and
-built-in **ColabFold MMseqs2 MSA search** so **no local sequence databases** are needed. Built around
-protein–protein and effector–NLR / resistosome work, but nothing here is plant-specific — it handles
-any complex OFold supports (proteins, DNA, RNA, ligands, ions, modified/cyclic peptides, and
-constrained or antibody–antigen assemblies).
+built-in **ColabFold MMseqs2 MSA search** so **no local sequence databases** are needed. Supports any
+biomolecular complex OFold handles: proteins, multimers, DNA, RNA, small-molecule ligands, ions,
+modified or cyclic peptides, and constrained or antibody–antigen assemblies.
 
 Everything runs from forms (code is collapsed by default), predictions and the SHA-256 MSA cache
 persist to Google Drive, and OFold's native dense PAE, PDE, and `contact_probs` matrices wire directly
@@ -102,14 +101,14 @@ Pure Python standard-library CLI that builds valid **native OFold JSON arrays** 
 # one job per sequence (monomers)
 python make_ofold_batch.py monomer   --fasta seqs.fasta -o batch_inputs
 
-# homo-oligomer: each sequence as an N-mer (e.g. a hexameric resistosome cap)
-python make_ofold_batch.py homomer   --fasta nlrs.fasta --copies 6 -o batch_inputs
+# homo-oligomer: each sequence as an N-mer (e.g. a homohexamer)
+python make_ofold_batch.py homomer   --fasta seqs.fasta --copies 6 -o batch_inputs
 
-# every effector x NLR pair (cartesian product of two FASTAs)
-python make_ofold_batch.py all_pairs --fasta_a effectors.fasta --fasta_b nlrs.fasta -o batch_inputs
+# all-vs-all pairs (cartesian product of two FASTAs)
+python make_ofold_batch.py all_pairs --fasta_a set_a.fasta --fasta_b set_b.fasta -o batch_inputs
 
 # explicit pairs from a TSV/CSV (columns: idA, idB; sequences pulled from the FASTAs)
-python make_ofold_batch.py pairs     --pairs pairs.tsv --fasta_a effectors.fasta --fasta_b nlrs.fasta -o batch_inputs
+python make_ofold_batch.py pairs     --pairs pairs.tsv --fasta_a set_a.fasta --fasta_b set_b.fasta -o batch_inputs
 ```
 
 **Modes**

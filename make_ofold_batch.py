@@ -10,14 +10,14 @@ Examples
 # one job per sequence (monomers)
 python make_ofold_batch.py monomer --fasta seqs.fasta -o batch_inputs
 
-# homo-oligomer: each sequence as an N-mer (e.g. a hexameric resistosome cap)
-python make_ofold_batch.py homomer --fasta nlrs.fasta --copies 6 -o batch_inputs
+# homo-oligomer: each sequence as an N-mer (e.g. a homohexamer)
+python make_ofold_batch.py homomer --fasta seqs.fasta --copies 6 -o batch_inputs
 
-# every effector x NLR pair (cartesian product of two FASTAs)
-python make_ofold_batch.py all_pairs --fasta_a effectors.fasta --fasta_b nlrs.fasta -o batch_inputs
+# all-vs-all pairs (cartesian product of two FASTAs)
+python make_ofold_batch.py all_pairs --fasta_a set_a.fasta --fasta_b set_b.fasta -o batch_inputs
 
 # explicit pairs from a TSV/CSV (columns: idA,idB) with sequences pulled from the FASTAs
-python make_ofold_batch.py pairs --pairs pairs.tsv --fasta_a effectors.fasta --fasta_b nlrs.fasta -o batch_inputs
+python make_ofold_batch.py pairs --pairs pairs.tsv --fasta_a set_a.fasta --fasta_b set_b.fasta -o batch_inputs
 
 Optional add-ons applied to every job:
   --ligand CCD_ATP           (or SMILES; see --ligand_type auto|ccd|smiles)
